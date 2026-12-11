@@ -2,7 +2,7 @@
 
 **StudioFlow helps a creative-studio project manager see when a missed handover threatens a client date, decide what to do, and verify that the work was delivered.**
 
-StudioFlow uses fictional projects to show how a creative studio can coordinate work across clients and shared teams. When a handover slips, the next person may learn about it only after losing time.
+This is a working prototype and proposal for KABEL DXP’s [Intelligent Project Management & Delivery](https://dxp.kabel.my/candidate/projects/6670304a-893b-4353-b98d-efbb7786fe7a?from=browse) challenge. The listing describes an independent creative, branding, design and development studio in Indonesia. Its PM coordinates several clients and shared contributors, often discovering a missed handover after someone downstream has already lost time.
 
 - [Read the complete proposal (PDF)](docs/studioflow-proposal.pdf)
 - [Run the prototype](#run-the-prototype)
@@ -14,9 +14,9 @@ StudioFlow uses fictional projects to show how a creative studio can coordinate 
 
 ## What the proposal covers
 
-The eight-page proposal compares spreadsheets and conventional task boards with a dependency-first approach. It covers a worked packaging case, the agent and scheduling design, prototype validation, and a phased pilot plan. The projects and pilot targets are illustrative.
+The eight-page proposal evaluates the studio’s current workflow, compares spreadsheets and conventional task boards with a dependency-first approach, and defines a ten-week pilot. It includes the traceability matrix, a worked packaging case, the agent and scheduling design, verified prototype capabilities, staffing assumptions, pilot targets and risks. Findings about the challenge come from the KABEL listing screenshot supplied for this project. The studio itself has provided no interviews or measured baseline for this proposal.
 
-The proposed pilot starts with three live projects. It measures early risk detection, delivery-evidence coverage, on-time client delivery, PM follow-up effort and the accuracy of risk flags.
+The pilot starts with three live projects. It would measure early risk detection, delivery-evidence coverage, whether clients get work on time, the PM’s follow-up effort and the accuracy of risk flags. The listing gives an estimated start of **1 January 2027** and a **ten-week** duration. The proposed staffing and performance targets are planning assumptions.
 
 ## Run the prototype
 
@@ -58,9 +58,9 @@ In PowerShell, use `$env:STUDIOFLOW_STATE = ".data/rehearsal.json"` before `npm 
 
 Four fictional team members share this portfolio. The project overview shows the client date, owner, stage and planning hours. Each handover names its outgoing owner, incoming recipient, agreed date, predecessors, duration after predecessors, forecast and any verification evidence. Workload compares the active project hours assigned to a project owner with that person’s weekly planning capacity. It is a directional indicator because hours are recorded at project-owner level.
 
-## How the workflow maps to the prototype
+## How the challenge maps to the prototype
 
-| PM workflow | Where to do it |
+| KABEL asks the PM to… | Where to do it |
 | --- | --- |
 | Track each person’s commitment and who is waiting | Open a project’s **Commitments and handovers**. Each entry shows who owes what to whom, which predecessors are pending and what date was agreed. |
 | Decide whom to follow up with today | Run **Triage risks** or ask a question using the project ID. The agent cites the relevant records. |
@@ -71,7 +71,7 @@ Four fictional team members share this portfolio. The project overview shows the
 
 ## Walk through the packaging recovery
 
-Start on the portfolio with fresh sample data. The prototype sets the sample dates relative to the day the workspace starts.
+Use fresh demo state and start on the portfolio. Dates in the fixture are relative to its first run, so the display labels may differ from the fixed December example in the PDF.
 
 1. Select **Triage risks**. The agent prioritizes **SF-102** because **H-201**, the dieline, was due yesterday and is forecast for three days from today. Its successor artwork needs two calendar days and proof sign-off needs another two. The client promise is four days from today; the baseline forecast is seven days from today.
 2. Select **Trace packaging impact**. See that Aisha owes the approved dieline to Jordan, Jordan owes print-ready artwork to Aisha, and final proof goes to the client. Aisha and Maya also show overload in the team workload view.
@@ -116,7 +116,7 @@ src/schedule.js                  Dependency forecasts and downstream reachabilit
 src/agent.js                     Local classifier, agent playbooks and hosted adapter
 public/                          Browser client
 test/studioflow.test.js          Forecast, agent and guarded API tests
-docs/studioflow-proposal.pdf     Eight-page StudioFlow proposal
+docs/studioflow-proposal.pdf     Eight-page KABEL proposal
 docs/build_proposal.py           Reproducible proposal source
 docs/assets/dashboard.png        Screenshot of the running prototype
 LICENSE                          MIT License
@@ -129,6 +129,18 @@ To regenerate the PDF, use Python 3 with ReportLab and DejaVu Sans fonts install
 ## Pilot boundaries
 
 This is a single-PM, local demonstration with fictional records and seeded intake. There is no SSO, external alerting, upload storage, independent sign-off by multiple recipients, or live calendar sync. In a pilot, add authentication, permission rules, intake and editing, audited notification delivery, a working-day calendar, durable shared storage and explicit handling of client data. Validate agreement and workload accuracy with the people doing the work.
+
+## KABEL submission and pitch outline
+
+The listing shows **Sunday, 13 December 2026** as the proposal deadline. It asks for a PDF up to **10 MB** and a separate **3–5 minute pitch video** up to **200 MB**. The PDF in this repository is below the limit. Use this four-minute outline for the pitch:
+
+| Time | On screen and narration |
+| --- | --- |
+| 0:00–0:45 | Open the portfolio. Explain how missed handovers can stay invisible until the next person starts. |
+| 0:45–1:35 | Run the agent’s risk triage and trace the packaging case. Point out the current client date and projected slip. |
+| 1:35–2:20 | Simulate a same-day dieline transfer. Call out the zero buffer and explain that feasibility depends on people and the print slot. |
+| 2:20–3:20 | Draft and approve the follow-up, record agreement, verify receipt and open the audit trail. |
+| 3:20–4:00 | Summarize the ten-week pilot, its success measures and the production capabilities still to build. |
 
 ## License
 
