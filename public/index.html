@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudioFlow · Delivery workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#portfolio"><span class="brand-mark" aria-hidden="true">≋</span> StudioFlow</a>
+    <div class="side-label">Workspace</div>
+    <nav aria-label="Workspace">
+      <a href="#portfolio"><span aria-hidden="true">▤</span> Portfolio</a>
+      <a href="#actions"><span aria-hidden="true">✓</span> Follow-ups</a>
+      <a href="#activity"><span aria-hidden="true">◷</span> Activity</a>
+    </nav>
+    <div class="side-footer">
+      <span class="avatar">PM</span>
+      <div><strong>Studio PM</strong><small>Demo workspace</small></div>
+    </div>
+  </aside>
+  <main>
+    <header class="top"><span>Delivery workspace</span><span id="today"></span></header>
+    <div class="layout">
+      <section id="workspace" aria-label="Portfolio workspace" aria-busy="true"><p>Loading the workspace…</p></section>
+      <aside class="agent" aria-labelledby="agent-title">
+        <header class="agent-head">
+          <div class="agent-icon" aria-hidden="true">✦</div>
+          <div><h2 id="agent-title">Delivery agent</h2><p id="mode">Local AI</p></div>
+        </header>
+        <div class="agent-body">
+          <p>Ask what needs attention, who is waiting, or what you can do to protect a delivery date.</p>
+          <div class="prompts" aria-label="Suggested questions">
+            <button data-question="What needs attention today?">Triage risks</button>
+            <button data-question="Trace the downstream impact on SF-102">Trace packaging impact</button>
+            <button data-question="Draft a follow-up task for SF-102">Draft a follow-up</button>
+            <button data-question="Who is over capacity?">Check workload</button>
+          </div>
+          <div id="agent-result" aria-live="polite"></div>
+          <form id="agent-form">
+            <label for="question">Ask the agent</label>
+            <textarea rows="2" id="question" maxlength="500" placeholder="Who is waiting on SF-102?" required></textarea>
+            <button class="primary" type="submit">Run agent <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="notice" id="notice" role="status" hidden></div>
+</body>
+</html>
