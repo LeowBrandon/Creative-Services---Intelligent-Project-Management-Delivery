@@ -3,52 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StudioFlow · Delivery workspace</title>
+  <meta name="description" content="StudioFlow AI — Agentic Intelligent Project Management & Delivery platform for creative studios. Predict cross-project handover slips, synthesize recovery plans, and verify delivery.">
+  <title>StudioFlow AI · Intelligent Creative Delivery</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <aside class="sidebar">
-    <a class="brand" href="#portfolio"><span class="brand-mark" aria-hidden="true">≋</span> StudioFlow</a>
-    <div class="side-label">Workspace</div>
-    <nav aria-label="Workspace">
-      <a href="#portfolio"><span aria-hidden="true">▤</span> Portfolio</a>
-      <a href="#actions"><span aria-hidden="true">✓</span> Follow-ups</a>
-      <a href="#activity"><span aria-hidden="true">◷</span> Activity</a>
-    </nav>
+  <aside class="sidebar" aria-label="Primary navigation">
+    <a class="brand" href="#portfolio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 17l6-6 4 4 6-8"/>
+          <circle cx="20" cy="7" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>StudioFlow</strong>
+        <small>Agentic Delivery</small>
+      </span>
+    </a>
+
+    <div class="nav-group">
+      <span class="nav-label">Delivery</span>
+      <nav aria-label="Workspace views">
+        <a href="#portfolio" id="nav-portfolio">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>
+          <span>Command Center</span>
+        </a>
+        <a href="#radar" id="nav-radar">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/><path d="M10 3v3M17 10h-3"/></svg>
+          <span>Follow-up Radar</span>
+          <span class="nav-badge" id="badge-radar" hidden>0</span>
+        </a>
+        <a href="#timeline" id="nav-timeline">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h9M7 10h10M4 15h8"/><circle cx="14" cy="5" r="1.5"/><circle cx="14" cy="15" r="1.5"/></svg>
+          <span>Studio Timeline</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">Governance</span>
+      <nav aria-label="Workflow governance">
+        <a href="#actions" id="nav-actions">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10.5l4 4 8-9"/></svg>
+          <span>Approvals &amp; Tasks</span>
+          <span class="nav-badge" id="badge-approvals" hidden>0</span>
+        </a>
+        <a href="#activity" id="nav-activity">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg>
+          <span>Audit Trail</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">Intelligence</span>
+      <nav aria-label="AI evaluation">
+        <a href="#benchmarks" id="nav-benchmarks">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16V10M10 16V4M16 16V7"/></svg>
+          <span>AI Benchmarks</span>
+        </a>
+      </nav>
+    </div>
+
     <div class="side-footer">
-      <span class="avatar">PM</span>
-      <div><strong>Studio PM</strong><small>Demo workspace</small></div>
+      <span class="avatar" aria-hidden="true">PM</span>
+      <div class="side-footer-meta">
+        <strong>Studio PM</strong>
+        <small id="studio-name">KaryaPulse · Jakarta</small>
+      </div>
+      <button type="button" class="icon-btn" id="reset-demo-btn" title="Reset demo workspace to initial state" aria-label="Reset demo workspace">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10a6 6 0 1 0 1.8-4.3L3 8.5M3 4v4.5h4.5"/></svg>
+      </button>
     </div>
   </aside>
-  <main>
-    <header class="top"><span>Delivery workspace</span><span id="today"></span></header>
-    <div class="layout">
-      <section id="workspace" aria-label="Portfolio workspace" aria-busy="true"><p>Loading the workspace…</p></section>
-      <aside class="agent" aria-labelledby="agent-title">
-        <header class="agent-head">
-          <div class="agent-icon" aria-hidden="true">✦</div>
-          <div><h2 id="agent-title">Delivery agent</h2><p id="mode">Local AI</p></div>
-        </header>
-        <div class="agent-body">
-          <p>Ask what needs attention, who is waiting, or what you can do to protect a delivery date.</p>
-          <div class="prompts" aria-label="Suggested questions">
-            <button data-question="What needs attention today?">Triage risks</button>
-            <button data-question="Trace the downstream impact on SF-102">Trace packaging impact</button>
-            <button data-question="Draft a follow-up task for SF-102">Draft a follow-up</button>
-            <button data-question="Who is over capacity?">Check workload</button>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="crumb" id="topbar-crumb">Delivery Command Center</span>
+        <span class="divider-dot" aria-hidden="true">·</span>
+        <span class="mono-meta" id="today">Loading…</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="Scheduling calendar mode">
+          <button type="button" id="mode-calendar" data-calendar-mode="calendar" aria-pressed="true">Calendar days</button>
+          <button type="button" id="mode-working" data-calendar-mode="working" aria-pressed="false">Working days</button>
+        </div>
+        <button type="button" class="btn primary" id="new-project-btn">+ New project</button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <section id="workspace" aria-label="Primary studio workspace" aria-busy="true">
+        <div class="loading-state">Loading StudioFlow AI workspace…</div>
+      </section>
+
+      <aside class="agent-rail" aria-labelledby="agent-title">
+        <header class="agent-header">
+          <div class="agent-avatar" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg>
           </div>
-          <div id="agent-result" aria-live="polite"></div>
-          <form id="agent-form">
-            <label for="question">Ask the agent</label>
-            <textarea rows="2" id="question" maxlength="500" placeholder="Who is waiting on SF-102?" required></textarea>
-            <button class="primary" type="submit">Run agent <span aria-hidden="true">↗</span></button>
+          <div>
+            <h2 id="agent-title">Delivery Agent</h2>
+            <p class="agent-subtitle" id="agent-mode">Agentic ReAct Engine · 9 Tools</p>
+          </div>
+        </header>
+
+        <div class="agent-body">
+          <p class="agent-intro">Multi-step ReAct co-pilot with calibrated confidence, cross-project reflection, and citation verification.</p>
+
+          <div class="prompt-chips" aria-label="Quick agent workflows">
+            <button type="button" data-question="What needs attention today?">Triage risks</button>
+            <button type="button" data-question="Trace cross-project impact of SF-102">Cross-project ripple</button>
+            <button type="button" data-question="How can we recover the SF-102 deadline?">Recover SF-102</button>
+            <button type="button" data-question="Whom should I follow up with first today?">Follow-up radar</button>
+            <button type="button" data-question="Who is over capacity and how should we rebalance?">Rebalance team</button>
+            <button type="button" data-question="Draft a follow-up task for SF-102">Draft approval task</button>
+          </div>
+
+          <div id="agent-feed" class="agent-feed" aria-live="polite"></div>
+
+          <form id="agent-form" class="agent-form">
+            <label for="question">Ask the Delivery Agent</label>
+            <textarea id="question" rows="2" maxlength="600" placeholder="e.g. Which projects are at risk and how can we recover SF-102?" required></textarea>
+            <div class="agent-form-foot">
+              <span class="hint-text">Human-in-the-loop · Zero auto-writes</span>
+              <button class="btn primary" type="submit" id="agent-submit-btn">Run agent</button>
+            </div>
           </form>
         </div>
       </aside>
     </div>
   </main>
+
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
-  <div class="notice" id="notice" role="status" hidden></div>
+  <div class="toast" id="notice" role="status" hidden></div>
 </body>
 </html>

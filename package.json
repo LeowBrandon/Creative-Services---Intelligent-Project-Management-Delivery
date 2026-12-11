@@ -1,12 +1,16 @@
 {
-  "name": "studioflow",
-  "version": "0.1.0",
+  "name": "studioflow-ai",
+  "version": "2.0.0",
+  "description": "StudioFlow AI — Agentic Intelligent Project Management & Delivery System for Creative Studios",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "benchmark": "node src/benchmark.js"
   }
 }
