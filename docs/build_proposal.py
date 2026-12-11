@@ -30,7 +30,7 @@ c = canvas.Canvas(str(ROOT / "studioflow-proposal.pdf"), pagesize=A4, pageCompre
 c.setTitle("StudioFlow · Intelligent Project Management & Delivery")
 c.setAuthor("LeowBrandon")
 c.setCreator("StudioFlow proposal generator")
-c.setSubject("KABEL Creative Services project proposal and prototype")
+c.setSubject("StudioFlow creative services delivery proposal and prototype")
 y = HEIGHT - MARGIN
 page = 0
 
@@ -109,7 +109,7 @@ def finish():
     c.line(MARGIN, 41, WIDTH - MARGIN, 41)
     c.setFont("Sans", 8)
     c.setFillColor(MUTED)
-    c.drawString(MARGIN, 26, "STUDIOFLOW  /  KABEL CREATIVE SERVICES PROPOSAL")
+    c.drawString(MARGIN, 26, "STUDIOFLOW  /  CREATIVE SERVICES PROPOSAL")
     c.drawRightString(WIDTH - MARGIN, 26, f"{page:02d}")
     c.showPage()
 
@@ -123,7 +123,7 @@ c.setFont("SansBold", 23)
 c.setFillColor(white)
 c.drawCentredString(MARGIN + 20, HEIGHT - 88, "S")
 y = HEIGHT - 129
-y = paragraph("KABEL DXP  /  CREATIVE SERVICES", MARGIN, y, CONTENT, 10, 13, HexColor("#C8BCFF"), True) - 19
+y = paragraph("CREATIVE SERVICES", MARGIN, y, CONTENT, 10, 13, HexColor("#C8BCFF"), True) - 19
 y = paragraph("StudioFlow", MARGIN, y, CONTENT, 49, 53, white, True) - 15
 y = paragraph("Intelligent Project<br/>Management &amp; Delivery", MARGIN, y, CONTENT, 25, 31, white, True) - 19
 y = paragraph("A delivery workspace for an independent creative studio managing several client commitments at once.",
@@ -138,8 +138,8 @@ heading("Prototype and source")
 text('<link href="https://github.com/LeowBrandon/Creative-Services---Intelligent-Project-Management-Delivery" color="#5039C8">Open the GitHub repository</link>. Run locally with Node.js 22 or newer and npm. The default AI agent works offline with sample projects.')
 finish()
 
-start("01  /  BRIEF &amp; EVALUATION", "The handover is the decision point",
-      "The KABEL brief describes an independent studio in Indonesia doing branding, packaging, websites and digital experiences. The PM must keep several promised delivery dates feasible while coordinating people who share both work and time.")
+start("01  /  PROBLEM &amp; EVALUATION", "The handover is the decision point",
+      "The proposal uses an independent studio in Indonesia that delivers branding, packaging, websites and digital experiences as its working scenario. The PM coordinates shared contributors across multiple promised client delivery dates.")
 heading("What breaks in the current workflow")
 text("A commitment sits in a chat, a task or someone’s memory. The PM chases updates and manually reasons about downstream work. An incoming owner may learn about a slip when their work should already start. That delays recovery and increases the chance the client hears about the impact after the promised date.")
 table(["Approach", "Strength", "Trade-off in this studio"], [
@@ -151,7 +151,7 @@ heading("Recommended operating rhythm")
 text("At intake, name the PM, promised client date, handover owner and recipient. During a brief daily review, start with projected misses and overdue handovers. Record an agreed recovery date and verify the actual transfer with the recipient. Use team workload only as a planning signal.")
 callout("Feasibility judgment", "The sample workflow is technically viable in a small pilot. The critical discovery question is whether teams can record a short, reliable set of commitments during existing project check-ins.")
 heading("Scope and evidence")
-text("Requirements are drawn from the KABEL listing screenshot provided by the requester. Workflow design, sample projects, targets and effort figures are proposal assumptions. No studio interviews, production data or impact measurements were available.")
+text("The studio scenario, sample projects, targets and effort figures are proposal assumptions. Studio interviews, production data and measured outcomes would be needed to validate them.")
 finish()
 
 start("02  /  PROPOSED WORKFLOW", "From commitment to verification",
@@ -217,7 +217,7 @@ text("The hosted provider was tested with a simulated response; live inference r
 finish()
 
 start("06  /  IMPLEMENTATION PLAN", "Ten weeks from pilot design to handoff",
-      "The listing gives an estimated start of Friday, 1 January 2027 and a ten-week duration. Week ranges are relative to kickoff and should be confirmed with the studio.")
+      "The proposed pilot spans ten weeks. Week ranges are relative to kickoff and should be confirmed with the studio once project and stakeholder availability are known.")
 table(["When", "Work", "Exit evidence"], [
     ("Weeks 1–2", "Interview PM and creative/production leads; observe the daily review; map handovers and capture baselines.", "Three pilot projects, owners, dependency maps, data rules and metric definitions approved."),
     ("Weeks 3–4", "Add intake, role-based access, working calendars and durable workspace storage; import handover commitments.", "PM creates real projects; sender and recipient can access relevant work."),
@@ -231,7 +231,7 @@ heading("Handoff and fallback")
 text("Export schedule, commitments and activity during the pilot. If forecasts or access controls fail acceptance, revert to the studio’s existing tracker and keep only the documented handover practice while the issue is addressed.")
 finish()
 
-start("07  /  MEASUREMENT &amp; SUBMISSION", "How the pilot earns expansion",
+start("07  /  PILOT MEASUREMENT", "How the pilot earns expansion",
       "Capture a two-week baseline from comparable projects where feasible. Record both the denominator and the underlying dates. Review these trial targets with the studio before kickoff.")
 table(["Measure", "Calculation", "Proposed pilot signal"], [
     ("Early detection", "Median calendar days between the first risk flag and the relevant client promise.", "At least two days of lead time."),
@@ -242,9 +242,9 @@ table(["Measure", "Calculation", "Proposed pilot signal"], [
 ], [127, 227, CONTENT - 354])
 heading("Key risks and controls")
 text("Stale commitments: assign ownership and review them daily. False precision: show assumptions and recalibrate against actual transfer dates. Sensitive materials: use titles and internal references, keep hosted mode opt-in and apply access controls before live use. Low adoption: begin with three projects and use the existing daily review.")
-heading("Submission requirements")
-text("The KABEL listing shows Sunday, 13 December 2026 as the deadline. The portal calls for a proposal PDF up to 10 MB and a separate 3–5 minute pitch video up to 200 MB. This PDF and the prototype are GitHub deliverables; the README includes a timed pitch outline.")
-text('<link href="https://dxp.kabel.my/candidate/projects/6670304a-893b-4353-b98d-efbb7786fe7a?from=browse" color="#5039C8">Source: KABEL DXP · Intelligent Project Management &amp; Delivery</link>.')
+heading("Expansion decision")
+text("Review the metrics alongside examples of late or missed handovers. Expand to more projects if PMs can use the forecasts to intervene earlier and the evidence supports the agreed targets. If results are mixed, review the missed signals and make the next pilot smaller or more targeted.")
+text("The repository README includes a timed demonstration of the packaging recovery workflow.")
 finish()
 
 c.save()
