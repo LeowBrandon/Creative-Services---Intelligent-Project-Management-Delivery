@@ -27,10 +27,10 @@ RULE = HexColor("#DBDFEC")
 PAPER = HexColor("#F7F8FC")
 TEAL = HexColor("#146145")
 c = canvas.Canvas(str(ROOT / "studioflow-proposal.pdf"), pagesize=A4, pageCompression=1)
-c.setTitle("StudioFlow · Intelligent Project Management & Delivery")
+c.setTitle("StudioFlow · Creative Studio Delivery")
 c.setAuthor("LeowBrandon")
 c.setCreator("StudioFlow proposal generator")
-c.setSubject("KABEL Creative Services project proposal and prototype")
+c.setSubject("StudioFlow creative services delivery proposal and prototype")
 y = HEIGHT - MARGIN
 page = 0
 
@@ -109,7 +109,7 @@ def finish():
     c.line(MARGIN, 41, WIDTH - MARGIN, 41)
     c.setFont("Sans", 8)
     c.setFillColor(MUTED)
-    c.drawString(MARGIN, 26, "STUDIOFLOW  /  KABEL CREATIVE SERVICES PROPOSAL")
+    c.drawString(MARGIN, 26, "STUDIOFLOW  /  CREATIVE SERVICES PROPOSAL")
     c.drawRightString(WIDTH - MARGIN, 26, f"{page:02d}")
     c.showPage()
 
@@ -123,35 +123,35 @@ c.setFont("SansBold", 23)
 c.setFillColor(white)
 c.drawCentredString(MARGIN + 20, HEIGHT - 88, "S")
 y = HEIGHT - 129
-y = paragraph("KABEL DXP  /  CREATIVE SERVICES", MARGIN, y, CONTENT, 10, 13, HexColor("#C8BCFF"), True) - 19
+y = paragraph("CREATIVE SERVICES", MARGIN, y, CONTENT, 10, 13, HexColor("#C8BCFF"), True) - 19
 y = paragraph("StudioFlow", MARGIN, y, CONTENT, 49, 53, white, True) - 15
-y = paragraph("Intelligent Project<br/>Management &amp; Delivery", MARGIN, y, CONTENT, 25, 31, white, True) - 19
+y = paragraph("Creative Studio<br/>Delivery", MARGIN, y, CONTENT, 25, 31, white, True) - 19
 y = paragraph("A delivery workspace for an independent creative studio managing several client commitments at once.",
               MARGIN, y, CONTENT - 55, 13, 20, HexColor("#D8DDF3")) - 29
-paragraph("PROPOSAL + WORKING PROTOTYPE  /  11 DECEMBER 2026", MARGIN, y, CONTENT, 9, 14, white, True)
+paragraph("PILOT PROPOSAL AND PROTOTYPE", MARGIN, y, CONTENT, 9, 14, white, True)
 y = 332
 heading("Protect client dates by managing handovers")
 text("StudioFlow links every promised handover to the person waiting for it and the milestone it can move. A PM can triage the portfolio, trace a delay, compare a recovery date, assign follow-up, record agreement and verify delivery in one workflow.")
 heading("Pilot recommendation")
-text("Run a ten-week pilot across three live projects using the prototype’s handover workflow as the starting point. Measure earlier intervention and stronger delivery follow-through before expanding to the rest of the studio.")
+text("Pilot the handover workflow on three live projects. Measure how early project managers act on risks and how consistently recipients verify delivery before expanding to the rest of the studio.")
 heading("Prototype and source")
-text('<link href="https://github.com/LeowBrandon/Creative-Services---Intelligent-Project-Management-Delivery" color="#5039C8">Open the GitHub repository</link>. Run locally with Node.js 22 or newer and npm. The default AI agent works offline with sample projects.')
+text('<link href="https://github.com/LeowBrandon/Creative-Services---Intelligent-Project-Management-Delivery/tree/studioflow-prototype" color="#5039C8">Open the prototype branch</link>. Run locally with Node.js 22 or newer and npm. The default AI agent works offline with sample projects.')
 finish()
 
-start("01  /  BRIEF &amp; EVALUATION", "The handover is the decision point",
-      "The KABEL brief describes an independent studio in Indonesia doing branding, packaging, websites and digital experiences. The PM must keep several promised delivery dates feasible while coordinating people who share both work and time.")
+start("01  /  PROBLEM &amp; EVALUATION", "The handover is the decision point",
+      "The proposal uses fictional creative projects to illustrate delivery challenges. A project manager coordinates shared contributors across several promised client delivery dates.")
 heading("What breaks in the current workflow")
 text("A commitment sits in a chat, a task or someone’s memory. The PM chases updates and manually reasons about downstream work. An incoming owner may learn about a slip when their work should already start. That delays recovery and increases the chance the client hears about the impact after the promised date.")
 table(["Approach", "Strength", "Trade-off in this studio"], [
     ("Spreadsheet and chat", "Lowest setup cost and familiar updates.", "Impact is inferred manually; confirmations and closure are scattered."),
-    ("Conventional task board", "Good visibility into tasks, roles and status.", "Needs explicit dependencies, date forecasts and a recovery workflow to answer this brief."),
+    ("Conventional task board", "Good visibility into tasks, roles and status.", "Needs explicit dependencies and forecasts to show how a slip changes the delivery date."),
     ("StudioFlow pilot", "Makes handover dependencies and recovery decisions visible across projects.", "Depends on accurate dates, named recipients and PM adoption.")
 ], [125, 156, CONTENT - 281])
 heading("Recommended operating rhythm")
 text("At intake, name the PM, promised client date, handover owner and recipient. During a brief daily review, start with projected misses and overdue handovers. Record an agreed recovery date and verify the actual transfer with the recipient. Use team workload only as a planning signal.")
 callout("Feasibility judgment", "The sample workflow is technically viable in a small pilot. The critical discovery question is whether teams can record a short, reliable set of commitments during existing project check-ins.")
 heading("Scope and evidence")
-text("Requirements are drawn from the KABEL listing screenshot provided by the requester. Workflow design, sample projects, targets and effort figures are proposal assumptions. No studio interviews, production data or impact measurements were available.")
+text("The studio scenario, sample projects, targets and effort figures are proposal assumptions. Studio interviews, production data and measured outcomes would be needed to validate them.")
 finish()
 
 start("02  /  PROPOSED WORKFLOW", "From commitment to verification",
@@ -170,18 +170,18 @@ callout("A running prototype", "The current demo includes five fictional project
 finish()
 
 start("03  /  WORKED CASE", "A three-day slip with a recovery path",
-      "This example uses a fixed illustrative demo day of 11 December 2026. The app seeds equivalent relative dates on a fresh run. The carton dieline is already late. Jordan cannot finish print artwork before receiving it, and the client sign-off follows.")
+      "Day 0 is the day the project manager reviews the portfolio. The carton dieline was due the previous day. Jordan needs it to finish the print artwork before the client signs off on the proof.")
 table(["Handover", "Accountability", "Agreed", "Forecast", "Recovery"], [
-    ("H-201  Carton dieline", "Aisha → Jordan", "10 Dec", "14 Dec", "11 Dec"),
-    ("H-202  Print artwork", "Jordan → Aisha", "13 Dec", "16 Dec", "13 Dec"),
-    ("H-203  Proof sign-off", "Aisha → Client", "15 Dec", "18 Dec", "15 Dec")
+    ("H-201  Carton dieline", "Aisha → Jordan", "Day −1", "Day 3", "Day 0"),
+    ("H-202  Print artwork", "Jordan → Aisha", "Day 2", "Day 5", "Day 2"),
+    ("H-203  Proof sign-off", "Aisha → Client", "Day 4", "Day 7", "Day 4")
 ], [146, 112, 71, 73, CONTENT - 402])
-callout("Forecast against the client promise", "Current outcome: 18 December, three calendar days late. If the dieline is available on 11 December, the forecast returns to 15 December with zero buffer.")
+callout("Forecast against the client promise", "The client promise is Day 4. The current forecast is Day 7, three days late. A same-day dieline handover brings the forecast back to Day 4 with zero buffer.")
 heading("Response options for the PM")
 text("1. Ask Aisha and Jordan whether approved dimensions can be transferred today and confirm the proof slot with production. The simulator quantifies the date benefit. Zero buffer makes the proof-slot check essential.")
 text("2. If a same-day transfer is infeasible, assess whether Jordan can start safe, reversible work while waiting, or whether another designer can absorb unrelated commitments. The PM validates print constraints and available people before trading time or scope.")
 text("3. If recovery still misses the promise, escalate that day with the earliest credible date and a clear client decision. A revised internal handover is recorded separately from any approved change to the client commitment.")
-heading("What the prototype records during the demo")
+heading("What the prototype records")
 text("The agent drafts the follow-up for Aisha. The PM approves it, records the people consulted and marks the follow-up done. Jordan’s confirmation verifies the dieline transfer. Artwork and proof remain pending until their own recipients confirm delivery.")
 finish()
 
@@ -216,22 +216,22 @@ heading("Evaluation limit")
 text("The hosted provider was tested with a simulated response; live inference requires an OpenAI API key and network access. All results here are based on sample records.")
 finish()
 
-start("06  /  IMPLEMENTATION PLAN", "Ten weeks from pilot design to handoff",
-      "The listing gives an estimated start of Friday, 1 January 2027 and a ten-week duration. Week ranges are relative to kickoff and should be confirmed with the studio.")
-table(["When", "Work", "Exit evidence"], [
-    ("Weeks 1–2", "Interview PM and creative/production leads; observe the daily review; map handovers and capture baselines.", "Three pilot projects, owners, dependency maps, data rules and metric definitions approved."),
-    ("Weeks 3–4", "Add intake, role-based access, working calendars and durable workspace storage; import handover commitments.", "PM creates real projects; sender and recipient can access relevant work."),
-    ("Weeks 5–6", "Pilot triage and simulation; calibrate alerts; add opt-in internal notifications and capture agreement evidence.", "PM can spot and investigate meaningful risks without duplicate chasing."),
-    ("Weeks 7–8", "Run live operating reviews; compare forecasts with actual dates; test retries, permissions and rollback.", "Weekly dashboard and reviewed intervention decisions for three pilot projects."),
-    ("Weeks 9–10", "Evaluate outcome targets, address data gaps, document operation and hand over ownership.", "Readout, operating guide, accountable maintainer and go/no-go decision.")
+start("06  /  IMPLEMENTATION PLAN", "From pilot design to handoff",
+      "Advance each phase after reviewing its completion criteria. Set dates when project and stakeholder availability is confirmed.")
+table(["Phase", "Work", "Exit evidence"], [
+    ("Discovery", "Interview PM and creative/production leads; observe the daily review; map handovers and capture baselines.", "Three pilot projects, owners, dependency maps, data rules and metric definitions approved."),
+    ("Workspace setup", "Add intake, role-based access, working calendars and durable workspace storage; import handover commitments.", "PM creates real projects; sender and recipient can access relevant work."),
+    ("Pilot rollout", "Pilot triage and simulation; calibrate alerts; add opt-in internal notifications and capture agreement evidence.", "PM can spot and investigate meaningful risks without duplicate chasing."),
+    ("Live review", "Run live operating reviews; compare forecasts with actual dates; test retries, permissions and rollback.", "Weekly dashboard and reviewed intervention decisions for three pilot projects."),
+    ("Evaluation and handoff", "Evaluate outcome targets, address data gaps, document operation and hand over ownership.", "Readout, operating guide, accountable maintainer and go/no-go decision.")
 ], [90, 220, CONTENT - 310])
 heading("People and effort assumptions")
-text("Plan for one delivery owner (about 20% allocation) and one builder (about 60% allocation) across ten five-day weeks, or roughly 40 person-days before stakeholder review. Plan weekly input from a PM, a creative lead and a production/development representative. Confirm vendor, hosting and inference costs during discovery; offline use has no per-call model cost.")
+text("Assign a delivery owner and a builder. Ask a PM, a creative lead and a production or development representative to review progress weekly. Estimate effort during discovery after confirming data access, integration scope, and the time required for production controls.")
 heading("Handoff and fallback")
 text("Export schedule, commitments and activity during the pilot. If forecasts or access controls fail acceptance, revert to the studio’s existing tracker and keep only the documented handover practice while the issue is addressed.")
 finish()
 
-start("07  /  MEASUREMENT &amp; SUBMISSION", "How the pilot earns expansion",
+start("07  /  PILOT MEASUREMENT", "How the pilot earns expansion",
       "Capture a two-week baseline from comparable projects where feasible. Record both the denominator and the underlying dates. Review these trial targets with the studio before kickoff.")
 table(["Measure", "Calculation", "Proposed pilot signal"], [
     ("Early detection", "Median calendar days between the first risk flag and the relevant client promise.", "At least two days of lead time."),
@@ -242,9 +242,8 @@ table(["Measure", "Calculation", "Proposed pilot signal"], [
 ], [127, 227, CONTENT - 354])
 heading("Key risks and controls")
 text("Stale commitments: assign ownership and review them daily. False precision: show assumptions and recalibrate against actual transfer dates. Sensitive materials: use titles and internal references, keep hosted mode opt-in and apply access controls before live use. Low adoption: begin with three projects and use the existing daily review.")
-heading("Submission requirements")
-text("The KABEL listing shows Sunday, 13 December 2026 as the deadline. The portal calls for a proposal PDF up to 10 MB and a separate 3–5 minute pitch video up to 200 MB. This PDF and the prototype are GitHub deliverables; the README includes a timed pitch outline.")
-text('<link href="https://dxp.kabel.my/candidate/projects/6670304a-893b-4353-b98d-efbb7786fe7a?from=browse" color="#5039C8">Source: KABEL DXP · Intelligent Project Management &amp; Delivery</link>.')
+heading("Expansion decision")
+text("Review the metrics alongside examples of late or missed handovers. Expand to more projects if PMs can use the forecasts to intervene earlier and the evidence supports the agreed targets. If results are mixed, review the missed signals and make the next pilot smaller or more targeted.")
 finish()
 
 c.save()
