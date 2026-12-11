@@ -50,7 +50,7 @@ export function workDayGap(earlier, later) {
  * Includes cross-project dependencies, shared-resource contention, and
  * realistic multi-stage handover chains.
  */
-export function demoData(now = new Date()) {
+export function seedWorkspaceData(now = new Date()) {
   const project = (
     id,
     title,

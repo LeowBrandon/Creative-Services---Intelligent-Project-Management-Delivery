@@ -1,4 +1,4 @@
-import { dayOffset, workDayGap, workDayOffset } from './demo.js';
+import { dayOffset, workDayGap, workDayOffset } from './seed.js';
 
 export const dayGap = (earlier, later) => Math.round((Date.parse(later) - Date.parse(earlier)) / 86_400_000);
 

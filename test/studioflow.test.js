@@ -7,15 +7,15 @@ import test from 'node:test';
 import { createApp } from '../server.js';
 import { classifyPrompt, hostedPlan, runAgent } from '../src/agent.js';
 import { runBenchmarkSuite } from '../src/benchmark.js';
-import { demoData } from '../src/demo.js';
+import { seedWorkspaceData } from '../src/seed.js';
 import { affectedHandovers, buildFollowUpRadar, computeWorkload, schedule, synthesizeRecoveries } from '../src/schedule.js';
 
 const today = new Date('2026-12-11T08:00:00Z');
 const now = () => today;
-const demo = () => demoData(today);
+const seed = () => seedWorkspaceData(today);
 
 test('CPM scheduler propagates cross-project dieline slip from SF-102 into SF-104 and same-day recovery saves both', () => {
-  const state = demo();
+  const state = seed();
   const baseline = schedule(state, today);
   const sf102 = baseline.find((p) => p.id === 'SF-102');
   const sf104 = baseline.find((p) => p.id === 'SF-104');
@@ -47,7 +47,7 @@ test('CPM scheduler propagates cross-project dieline slip from SF-102 into SF-10
 });
 
 test('scheduler enforces multiple predecessors, detects cycles, and supports working-day mode', () => {
-  const state = demo();
+  const state = seed();
   const cal = schedule(state, today, {}, { mode: 'calendar' }).find((p) => p.id === 'SF-102');
   const wrk = schedule(state, today, {}, { mode: 'working' }).find((p) => p.id === 'SF-102');
   assert.ok(wrk.forecastDate >= cal.forecastDate);
@@ -57,7 +57,7 @@ test('scheduler enforces multiple predecessors, detects cycles, and supports wor
 });
 
 test('handover-level workload detects specialist overload, date collisions, and skill-matched relief without reviewer conflict', () => {
-  const state = demo();
+  const state = seed();
   const projects = schedule(state, today);
   const workload = computeWorkload(state, today, projects.flatMap((p) => p.handovers));
 
@@ -81,7 +81,7 @@ test('handover-level workload detects specialist overload, date collisions, and 
 });
 
 test('Follow-Up Priority Radar ranks overdue cross-project bottleneck H-201 #1 with check-in message', () => {
-  const radar = buildFollowUpRadar(demo(), today);
+  const radar = buildFollowUpRadar(seed(), today);
   assert.equal(radar[0].handoverId, 'H-201');
   assert.equal(radar[0].from, 'Sari Wijaya');
   assert.equal(radar[0].tier, 'Urgent today');
@@ -90,7 +90,7 @@ test('Follow-Up Priority Radar ranks overdue cross-project bottleneck H-201 #1 w
 });
 
 test('Agentic ReAct engine handles multi-step tool chains, multi-intent prompts, abstention, and adversarial safety', () => {
-  const state = demo();
+  const state = seed();
 
   // Risk triage triggers autonomous cross-project reflection
   const triage = runAgent(state, 'What needs attention today?', today);
@@ -137,10 +137,10 @@ test('hosted LLM planner uses strict structured output and rejects invalid works
       }));
     };
     assert.deepEqual(
-      await hostedPlan(demo(), 'Trace packaging impact', fakeFetch('SF-102')),
+      await hostedPlan(seed(), 'Trace packaging impact', fakeFetch('SF-102')),
       { intent: 'trace_impact', projectId: 'SF-102' }
     );
-    await assert.rejects(hostedPlan(demo(), 'Trace packaging', fakeFetch('SF-999')), /invalid plan/);
+    await assert.rejects(hostedPlan(seed(), 'Trace packaging', fakeFetch('SF-999')), /invalid plan/);
   } finally {
     if (original === undefined) delete process.env.OPENAI_API_KEY;
     else process.env.OPENAI_API_KEY = original;

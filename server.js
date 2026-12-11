@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hostedPlan, inspect, projectProposal, runAgent } from './src/agent.js';
 import { runBenchmarkSuite } from './src/benchmark.js';
-import { dayOffset, demoData, disciplines, stages } from './src/demo.js';
+import { dayOffset, disciplines, seedWorkspaceData, stages } from './src/seed.js';
 import { affectedHandovers, schedule, synthesizeRecoveries } from './src/schedule.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -73,10 +73,10 @@ export function createApp({
   try {
     const loaded = JSON.parse(readFileSync(path, 'utf8'));
     // Upgrade legacy v1 state files cleanly to v2 schema if needed
-    state = loaded.version === 2 ? loaded : demoData(now());
+    state = loaded.version === 2 ? loaded : seedWorkspaceData(now());
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    state = demoData(now());
+    state = seedWorkspaceData(now());
   }
 
   let cachedBenchmark = null;
@@ -557,9 +557,9 @@ export function createApp({
         return send(200, { ok: true });
       }
 
-      if (url.pathname === '/api/demo/reset') {
+      if (url.pathname === '/api/workspace/reset') {
         save((draft) => {
-          const fresh = demoData(now());
+          const fresh = seedWorkspaceData(now());
           Object.assign(draft, fresh);
         });
         cachedBenchmark = null;

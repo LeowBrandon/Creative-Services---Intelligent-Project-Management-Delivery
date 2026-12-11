@@ -1,6 +1,6 @@
 import { performance } from 'node:perf_hooks';
 import { classifyPrompt, extractEntities, legacyClassifyV1, runAgent } from './agent.js';
-import { dayOffset, demoData } from './demo.js';
+import { dayOffset, seedWorkspaceData } from './seed.js';
 import { affectedHandovers, buildFollowUpRadar, computeWorkload, schedule, synthesizeRecoveries } from './schedule.js';
 
 // ============================================================================
@@ -203,7 +203,7 @@ function generateSyntheticPortfolio(projectCount, handoversPerProject, now) {
  */
 export function runBenchmarkSuite(now = new Date('2026-12-11T08:00:00Z')) {
   const suiteStart = performance.now();
-  const state = demoData(now);
+  const state = seedWorkspaceData(now);
 
   // =========================================================================
   // PILLAR 1 & 2: CLASSIFICATION ACCURACY, F1, CONFUSION MATRIX & CALIBRATION

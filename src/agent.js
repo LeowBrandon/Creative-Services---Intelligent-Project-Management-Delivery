@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import { dayOffset } from './demo.js';
+import { dayOffset } from './seed.js';
 import {
   affectedHandovers,
   buildFollowUpRadar,

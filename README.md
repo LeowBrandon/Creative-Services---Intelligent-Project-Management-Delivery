@@ -2,8 +2,6 @@
 
 **StudioFlow AI is a dependency-first, Agentic AI project delivery system built for multi-project creative studios.** It replaces reactive status-chasing with a live Critical Path Method (CPM) + Monte Carlo scheduling engine, cross-project ripple detection, handover-level resource contention intelligence, counterfactual recovery playbooks, and a calibrated 9-tool ReAct Delivery Agent.
 
-Built and quantitatively benchmarked for KABEL DXP's **[Creative Services — Intelligent Project Management & Delivery](https://dxp.kabel.my/candidate/projects/6670304a-893b-4353-b98d-efbb7786fe7a?from=browse)** challenge (an independent creative, branding, design, and development studio based in Indonesia).
-
 > **Zero external npm dependencies · 100% offline-capable Agentic AI · Optional Hosted LLM Planner · 99.5 / 100 StudioFlow Intelligence Index (SII)**
 
 ![StudioFlow AI v2.0 Delivery Command Center with live multi-step ReAct Delivery Agent](docs/assets/01-command-center.png)
@@ -12,61 +10,60 @@ Built and quantitatively benchmarked for KABEL DXP's **[Creative Services — In
 
 ## Table of Contents
 
-1. [Project Brief Analysis & Architectural Evaluation](#1-project-brief-analysis--architectural-evaluation)
-2. [Mapping Every KABEL Mission Requirement to StudioFlow AI](#2-mapping-every-kabel-mission-requirement-to-studioflow-ai)
-3. [Visual Walkthrough & MVP Screenshots](#3-visual-walkthrough--mvp-screenshots)
+1. [Problem Analysis & Architectural Evolution](#1-problem-analysis--architectural-evolution)
+2. [Core Studio Delivery Capabilities](#2-core-studio-delivery-capabilities)
+3. [Visual Walkthrough & Application Screenshots](#3-visual-walkthrough--application-screenshots)
 4. [Agentic AI Architecture (9-Tool ReAct Engine)](#4-agentic-ai-architecture-9-tool-react-engine)
 5. [Deterministic CPM + Probabilistic Monte Carlo Scheduling Engine](#5-deterministic-cpm--probabilistic-monte-carlo-scheduling-engine)
 6. [Quantitative Quality, Confidence, Performance & Intelligence Benchmarks](#6-quantitative-quality-confidence-performance--intelligence-benchmarks)
-7. [Sample Studio Portfolio & Cross-Project Case Study](#7-sample-studio-portfolio--cross-project-case-study)
-8. [End-to-End Packaging & Microsite Recovery Walkthrough](#8-end-to-end-packaging--microsite-recovery-walkthrough)
+7. [Seeded Multi-Project Creative Portfolio](#7-seeded-multi-project-creative-portfolio)
+8. [End-to-End Packaging & Microsite Recovery Workflow](#8-end-to-end-packaging--microsite-recovery-workflow)
 9. [Quick Start, Configuration & CLI Commands](#9-quick-start-configuration--cli-commands)
 10. [REST API & Governance Guardrails](#10-rest-api--governance-guardrails)
 11. [Repository Structure & Automated Verification](#11-repository-structure--automated-verification)
-12. [Ten-Week Pilot Roadmap & Production Boundaries](#12-ten-week-pilot-roadmap--production-boundaries)
+12. [Production Rollout Roadmap & Boundaries](#12-production-rollout-roadmap--boundaries)
 
 ---
 
-## 1. Project Brief Analysis & Architectural Evaluation
+## 1. Problem Analysis & Architectural Evolution
 
-### Problem Diagnosis (from the KABEL DXP Listing)
-The challenge profiles an independent **creative, branding, design, and development studio in Indonesia** running parallel engagements across **brand identity, packaging design, website development, and digital experiences**. Traditional Kanban boards and spreadsheets fail creative studio PMs for four structural reasons:
+### Why Traditional Task Boards Fail Creative Studios
+Independent creative, branding, design, and development studios routinely run parallel client engagements spanning **brand identity, packaging design, website development, and digital experiences** across shared specialists. Standard Kanban boards and spreadsheets break down for four structural reasons:
 
 | Root Failure Mode | Studio Symptom | Why Traditional Task Boards Miss It |
 | --- | --- | --- |
 | **Invisible Commitment Chains** | PMs chase contributors individually over chat to learn who owes what and who is blocked. | Cards track *task owners*, not *directed handovers (`Sender → Recipient`)* or *waiting recipients*. |
 | **Late Slip Discovery** | Downstream specialists only discover an upstream slip on the day their work is scheduled to begin. | Static due dates do not propagate transitively across predecessor DAGs. |
 | **Cross-Project Domino Blindness** | A single packaging delay (`SF-102`) silently breaks a linked digital launch microsite (`SF-104`) and collides with shared designers on an e-commerce build (`SF-103`). | Boards silo projects into separate views with no cross-project DAG or handover-level load accounting. |
-| **Reactive Recovery Without Options** | By the time a PM interprets a delay and proposes a fix, the client promise date has already passed. | No counterfactual simulation, no ranked recovery trade-offs, and no governed human-in-the-loop follow-up workflow. |
+| **Reactive Recovery Without Options** | By the time a PM interprets a delay and works out a fix, the client promise date has already passed. | No counterfactual simulation, no ranked recovery trade-offs, and no governed human-in-the-loop follow-up workflow. |
 
-### Architectural Audit: Closing v1.0 Prototype Gaps in StudioFlow AI v2.0
-Evaluating the initial v1.0 baseline prototype against production-grade Agentic AI and studio-management standards revealed five critical limitations—each systematically engineered away in **v2.0**:
+### Architectural Evolution: v1.0 Baseline to StudioFlow AI v2.0
 
-| Dimension | Legacy v1.0 Prototype | StudioFlow AI v2.0 MVP | Measured Improvement |
+| Dimension | Legacy v1.0 Baseline | StudioFlow AI v2.0 | Measured Improvement |
 | --- | --- | --- | --- |
 | **AI Paradigm** | 25-sentence Naive Bayes single-intent router (`5` intents, `0` tools) | **9-Tool ReAct Agentic Orchestrator** (`Plan → Act → Reflect → Verify → Synthesize`) with multi-intent decomposition | Top-1 Accuracy **44.4% → 100.0%** (`+55.6%`) |
 | **Confidence & Safety** | Uncalibrated argmax; guesses blindly on irrelevant or malicious inputs | Temperature-scaled softmax confidence, **ECE `0.0459`**, OOS abstention, prompt-injection guardrail, 100% citation grounding | Safety Guardrails **0% → 100.0%**, OOS Abstention **100.0%** |
 | **Cross-Project Intelligence** | Single-project chains only; blind to inter-project spillover | Full **Cross-Project CPM DAG** (`ES/EF/LS/LF/Float`), autonomous cross-project reflection, shared-specialist collision detection | Cognitive Reasoning **20.0% → 100.0%** (`20/20`) |
-| **Workload Modeling** | Summed project-owner hours (showed `0/32h` for a designer on 4 active handovers!) | **True Handover-Level Effort Accounting**, utilization %, skill tags, reviewer-safe reassignment, and date collision radar | Eliminated blind-spot overload across shared specialists |
+| **Workload Modeling** | Summed project-owner hours (showed `0/32h` for a designer on 4 active handovers) | **True Handover-Level Effort Accounting**, utilization %, skill tags, reviewer-safe reassignment, and date collision radar | Eliminated blind-spot overload across shared specialists |
 | **Forecasting & Recovery** | Deterministic calendar days + manual single-date guess | **Calendar & Working-Day (Mon–Fri) CPM**, **300-trial Seeded Monte Carlo** (`P(On-Time)`, `P50`, `P90`), and **4-Strategy Counterfactual Recovery Synthesizer** | Automatic ranked Crash, Fast-Track, Skill-Rebalance & Proactive P90 playbooks |
 | **Quantitative Evaluation** | None | Live **6-Pillar Benchmark Suite** (`npm run benchmark` & `/#benchmarks`) with Calibration Curve, Confusion Matrix & 100-project stress scale | **99.5 / 100 SII**, `2.96 ms` p50 agent latency, `$0.00 / 1k` queries |
 
 ---
 
-## 2. Mapping Every KABEL Mission Requirement to StudioFlow AI
+## 2. Core Studio Delivery Capabilities
 
-| KABEL Mission Objective | StudioFlow AI v2.0 Capability | Where to Demonstrate It |
+| Studio Delivery Objective | StudioFlow AI v2.0 Capability | Primary Workspace View |
 | --- | --- | --- |
-| **1. Keep track of what each person has committed to and who is waiting on their work** | Directed `Sender → Recipient` handover ledger + **Who-Owes-Whom Commitment Matrix** filterable by specialist + Agent tool `query_commitment_matrix`. | **Follow-up Radar (`#radar`)** & Project Detail (`#project/SF-102`) |
+| **1. Track what each person committed to and who is waiting** | Directed `Sender → Recipient` handover ledger + **Who-Owes-Whom Commitment Matrix** filterable by specialist + Agent tool `query_commitment_matrix`. | **Follow-up Radar (`#radar`)** & Project Detail (`#project/SF-102`) |
 | **2. Decide whom to follow up with today** | **Follow-up Priority Radar** scoring every open handover (`0–100`) by overdue days, CPM criticality, downstream blast radius, cross-project spillover, and owner overload—complete with one-click WhatsApp/Slack check-in copy. | **Follow-up Radar (`#radar`)** & Agent chip *"Follow-up radar"* |
 | **3. Identify which projects need intervention** | Live KPI Ribbon, Risk Score (`0–100`), Priority Intervention Banner, `P(On-Time)` Monte Carlo bars, Cross-Project badges, and `At risk & watch` portfolio filter. | **Command Center (`#portfolio`)** & Agent chip *"Triage risks"* |
-| **4. Understand how a missed handover could affect the rest of the project (and other projects)** | **Interactive SVG Critical-Path Dependency Graph** highlighting intra- and cross-project links (`H-202 → H-402`), **Multi-Project Gantt Timeline** with striped slip bars, and `trace_dependency_blast`. | **Project Detail (`#project/SF-102`)**, **Studio Timeline (`#timeline`)**, & Agent chip *"Cross-project ripple"* |
-| **5. Determine what can still be done to protect a delivery date** | **AI Counterfactual Recovery Playbooks** automatically ranking *Fast-Track Overlap*, *Same-Day Expedite*, *Skill-Matched Resource Rebalance*, and *Proactive P90 Client Alignment* + interactive Cross-Project Date Simulator. | **Project Detail (`#project/SF-102`)** → *Recovery Playbooks* & *Simulate date* |
-| **6. Assign a next action, agree on a revised handover, and check that work was delivered** | Governed **Human-in-the-Loop Approvals Queue** (`Approve & assign`), mandatory multi-party **Record Agreement** modal with optimistic concurrency, **Reassign Owner** (with reviewer separation), predecessor-gated **Verify Delivery** with evidence, and immutable **Audit Trail**. | **Approvals (`#actions`)**, **Project Detail**, & **Audit Trail (`#activity`)** |
+| **4. Understand how a missed handover affects the project and linked projects** | **Interactive SVG Critical-Path Dependency Graph** highlighting intra- and cross-project links (`H-202 → H-402`), **Multi-Project Gantt Timeline** with striped slip bars, and `trace_dependency_blast`. | **Project Detail (`#project/SF-102`)**, **Studio Timeline (`#timeline`)**, & Agent chip *"Cross-project ripple"* |
+| **5. Determine what can still protect a client delivery date** | **AI Counterfactual Recovery Playbooks** automatically ranking *Fast-Track Overlap*, *Same-Day Expedite*, *Skill-Matched Resource Rebalance*, and *Proactive P90 Client Alignment* + interactive Cross-Project Date Simulator. | **Project Detail (`#project/SF-102`)** → *Recovery Playbooks* & *Simulate date* |
+| **6. Assign next actions, record revised agreements, and verify delivery** | Governed **Human-in-the-Loop Approvals Queue** (`Approve & assign`), mandatory multi-party **Record Agreement** modal with optimistic concurrency, **Reassign Owner** (with reviewer separation), predecessor-gated **Verify Delivery** with evidence, and immutable **Audit Trail**. | **Approvals (`#actions`)**, **Project Detail**, & **Audit Trail (`#activity`)** |
 
 ---
 
-## 3. Visual Walkthrough & MVP Screenshots
+## 3. Visual Walkthrough & Application Screenshots
 
 All screenshots below are Retina (`2× DPI`) captures directly from the live running StudioFlow AI v2.0 server verified in Chromium with **0 console errors, 0 page errors, and 0 layout overflow** across desktop (`1440px`) and mobile (`390px`).
 
@@ -137,7 +134,7 @@ flowchart LR
 | 4 | `analyze_team_workload` | Computes true handover-level hours, utilization %, cross-project date collisions, and skill-matched relief bandwidth. |
 | 5 | `simulate_handover_date` | Executes non-destructive counterfactual date shifts across all linked projects. |
 | 6 | `synthesize_recovery_options` | Generates and ranks Expedite/Crash, Fast-Track Overlap, Skill-Matched Rebalance, and Proactive P90 Client Alignment options. |
-| 7 | `draft_followup_action` | Proposes a governed **Pending Approval** task linked to the critical handover and top strategy (never auto-executes). |
+| 7 | `draft_followup_action` | Stages a governed **Pending Approval** task linked to the critical handover and top strategy (never auto-executes). |
 | 8 | `summarize_portfolio_health` | Compiles executive stage breakdowns, buffer summaries, and studio-wide average `P(On-Time)`. |
 | 9 | `query_commitment_matrix` | Answers *"what has person X committed to and who is waiting on them?"* directly from open handovers. |
 
@@ -159,7 +156,7 @@ Implemented in [`src/schedule.js`](src/schedule.js), the scheduling engine combi
 2. **Critical Path Method (CPM) Backward Pass**:
    Computes Late Finish ($\text{LF}$), Late Start ($\text{LS}$), Total Float ($\text{TF} = \text{LF} - \text{EF}$), Free Float, and flags zero/negative-float nodes (`isCritical = TF <= 0`) across linked projects.
 3. **High-Speed Seeded Monte Carlo Simulation (`300 trials/project`)**:
-   Uses pure typed-array integer day offsets (`Int16Array` / `Float32Array`) and a deterministic `Mulberry32` PRNG seeded by project, date, and scenario—achieving a **~30× speedup** over Date-object simulation (`2.23 ms` for the live studio!). Slip probabilities incorporate specialist historical reliability, utilization overload above `85%`, and overdue momentum to output reproducible **`P(On-Time)`**, **`P50`**, **`P90`**, and **Expected Slip Days**.
+   Uses pure typed-array integer day offsets (`Int16Array` / `Float32Array`) and a deterministic `Mulberry32` PRNG seeded by project, date, and scenario—achieving a **~30× speedup** over Date-object simulation (`2.23 ms` for the live studio). Slip probabilities incorporate specialist historical reliability, utilization overload above `85%`, and overdue momentum to output reproducible **`P(On-Time)`**, **`P50`**, **`P90`**, and **Expected Slip Days**.
 4. **Counterfactual Recovery Synthesizer**:
    Automatically explores four orthogonal levers (*Expedite/Crash*, *Fast-Track Parallelization*, *Skill-Matched Workload Rebalance with reviewer separation*, and *Proactive P90 Client Re-baseline*), ranking options by deadline protection, cross-project rescues, buffer restored, and feasibility confidence.
 
@@ -210,24 +207,24 @@ $$\text{SII} = 100 \times \Big(0.25\,\text{MacroF1} + 0.25\,\text{Reasoning} + 0
 
 ---
 
-## 7. Sample Studio Portfolio & Cross-Project Case Study
+## 7. Seeded Multi-Project Creative Portfolio
 
-Seeded in [`src/demo.js`](src/demo.js) for **KaryaPulse · Jakarta Creative Studio** (6 specialists, 6 projects across all four brief disciplines, 20 handovers):
+Initialized in [`src/seed.js`](src/seed.js) for **KaryaPulse · Jakarta Creative Studio** (6 specialists, 6 multi-discipline creative projects, 20 handovers):
 
 | ID | Project | Client | Discipline | Stage | Baseline Status & Key Dependencies |
 | --- | --- | --- | --- | --- | --- |
 | `SF-101` | Brand identity refresh | Senja Botanicals | Brand identity | In review | `H-101 ✓` → `H-102` (Dimas → Rina) → `H-103` (Client). Dimas overloaded across 3 projects. |
 | `SF-102` | **Retail packaging launch** | **Kopi Nusantara** | Packaging design | In production | **CRITICAL (-2d slip)**: `H-201` carton dieline missed (`Sari → Dimas`), cascading through `H-202 → H-203 → H-204` **and bridging into `SF-104:H-402`**. |
 | `SF-103` | Flagship e-commerce website | RuangKarya Living | Website development | In production | **Watch (0d buffer)**: `H-301` Figma specs missed (`Nadia → Budi`); `H-302` (`Dimas → Budi`) creates a multi-project date collision. |
-| `SF-104` | **Interactive launch microsite** | **Kopi Nusantara** | Digital experience | In production | **CROSS-PROJECT SLIP (-1d)**: Zero local missed handovers, yet `H-402` (3D WebGL hero) requires `SF-102:H-202`! |
+| `SF-104` | **Interactive launch microsite** | **Kopi Nusantara** | Digital experience | In production | **CROSS-PROJECT SLIP (-1d)**: Zero local missed handovers, yet `H-402` (3D WebGL hero) requires `SF-102:H-202`. |
 | `SF-105` | Social & campaign content kit | Loka Artisan | Content & campaign | Intake | Healthy (`+1d` buffer, `99%` on-time). `Arif Hidayat` holds `12h` spare capacity and matching `branding`/`visual-design` skills. |
 | `SF-106` | Wellness summit landing page | Nusa Wellness | Website development | Delivered | Verified on-time delivery (`H-601 ✓`, `H-602 ✓`) with client analytics sign-off evidence. |
 
 ---
 
-## 8. End-to-End Packaging & Microsite Recovery Walkthrough
+## 8. End-to-End Packaging & Microsite Recovery Workflow
 
-Follow these 7 steps in the live app (`npm start` → `http://127.0.0.1:3000`):
+Walk through the complete 7-step recovery loop in the running workspace (`npm start` → `http://127.0.0.1:3000`):
 
 1. **Triage Risks on Command Center (`#portfolio`)**: Click **Triage risks** in the Delivery Agent rail. Observe that the agent autonomously runs `scan_portfolio_risks` → reflects with `trace_dependency_blast` → surfaces **both** `SF-102` (`-2d`) and the hidden cross-project impact on `SF-104` (`-1d`) with `95%` confidence and `100%` grounding.
 2. **Prioritize Morning Outreach (`#radar`)**: Open **Follow-up Radar**. See `Sari Wijaya` (`H-201`) ranked `#1` (`100/100`) because 6 downstream handovers across `SF-102` and `SF-104` depend on the carton dieline. Click **Copy check-in message** for an immediately sendable Slack/WhatsApp prompt.
@@ -235,16 +232,16 @@ Follow these 7 steps in the live app (`npm start` → `http://127.0.0.1:3000`):
 4. **Simulate Cross-Project Impact**: Click **Simulate date** on `H-201` for today. Confirm that **both `SF-102` and `SF-104` recover to `0d` on-time launch** without modifying live dates.
 5. **Draft & Approve Follow-up Action (`#actions`)**: Click **Draft approval task** on a recovery playbook (or ask the agent *"Draft a follow-up task for SF-102"*). Navigate to **Approvals & Tasks** and click **Approve & assign**.
 6. **Rebalance, Agree & Verify Delivery**:
-   - Reassign `H-102` on `SF-101` from `Dimas Pratama` (`38/34h`) to `Arif Hidayat` (`20/32h`, `★ skill match`). Notice Dimas drops below capacity immediately!
+   - Reassign `H-102` on `SF-101` from `Dimas Pratama` (`38/34h`) to `Arif Hidayat` (`20/32h`, `★ skill match`). Dimas drops below capacity immediately.
    - On `SF-102:H-201`, click **Record agreement** with today's date, confirmation note, and checked multi-party attestation box.
-   - Try clicking **Verify delivery** on `H-202` — note it is locked until predecessor `H-201` is verified. Verify `H-201` with Dimas's receipt note; `H-202` unlocks automatically.
+   - Attempt to click **Verify delivery** on `H-202` — it remains locked until predecessor `H-201` is verified. Verify `H-201` with Dimas's receipt note; `H-202` unlocks automatically.
 7. **Inspect Audit Trail & Live Benchmarks (`#activity`, `#benchmarks`)**: Review every persisted governance event in **Audit Trail** and click **Re-run live benchmark** in **AI Benchmarks** to verify all 6 evaluation pillars live.
 
 ---
 
 ## 9. Quick Start, Configuration & CLI Commands
 
-**Requirements:** Node.js 22+ and a modern browser. Zero `npm install` packages required!
+**Requirements:** Node.js 22+ and a modern browser. Zero third-party npm packages required.
 
 ```bash
 # 1. Run full unit, integration, Agentic AI & API test suite (8 tests)
@@ -263,7 +260,7 @@ Open **`http://127.0.0.1:3000`** in your browser.
 | --- | --- | --- |
 | `HOST` | `127.0.0.1` | HTTP bind address |
 | `PORT` | `3000` | HTTP server port |
-| `STUDIOFLOW_STATE` | `.data/state.json` | Atomic JSON state persistence path (use a new path for fresh demo sessions) |
+| `STUDIOFLOW_STATE` | `.data/state.json` | Atomic JSON state persistence path (specify a new path to initialize a clean workspace) |
 | `OPENAI_API_KEY` | unset | Optional: enables OpenAI Responses API structured intent routing alongside grounded local tools |
 | `OPENAI_MODEL` | `gpt-4.1-mini` | Optional model override when `OPENAI_API_KEY` is configured |
 
@@ -288,31 +285,30 @@ All write endpoints enforce strict `application/json` content types, same-origin
 | `POST /api/proposals/create` | Creates a Pending Approval follow-up draft from a Radar item or Recovery Playbook. |
 | `POST /api/proposals/decision` | PM `approve` or `dismiss` decision; prevents duplicate approval or approving already-delivered handovers (`409`). |
 | `POST /api/tasks/complete` | Completes an assigned action with required outcome note logged to the Audit Trail. |
-| `POST /api/demo/reset` | Restores clean seeded studio demo state for live rehearsals. |
+| `POST /api/workspace/reset` | Restores the workspace to its initial seeded multi-project studio state. |
 
 ---
 
 ## 11. Repository Structure & Automated Verification
 
 ```text
-server.js                              Zero-dependency HTTP API, CSP security headers & atomic persistence
-src/demo.js                            Indonesian creative studio dataset (6 projects, 6 specialists, 20 handovers)
-src/schedule.js                        Cross-project CPM DAG, integer Monte Carlo, Workload, Radar & Recovery Synthesizer
-src/agent.js                           9-Tool ReAct Agentic Orchestrator, Hybrid Calibrated Classifier & Safety Guardrails
-src/benchmark.js                       Live 6-pillar AI evaluation, confidence calibration & 100-project scale suite
-public/index.html                      Atelier Daylight 6-view workspace shell & persistent Delivery Agent rail
-public/styles.css                      Warm editorial CSS design system (responsive down to 390px)
-public/app.js                          Interactive SVG DAG, Gantt Timeline, Recovery UI, Radar & Live Benchmarks views
-test/studioflow.test.js                8 automated unit, Agentic AI, benchmark, safety & HTTP persistence tests
-docs/studioflow-proposal.pdf           Eight-page KABEL DXP proposal document
-docs/assets/01-command-center.png      Retina screenshot — Delivery Command Center & ReAct Agent
-docs/assets/02-project-dag-recovery.png Retina screenshot — Critical-Path DAG & Counterfactual Recovery Playbooks
-docs/assets/02b-cross-project-simulation.png Retina screenshot — Cross-Project Date Simulation Modal
-docs/assets/03-followup-radar.png      Retina screenshot — Follow-up Radar & Commitment Matrix
-docs/assets/04-studio-timeline.png     Retina screenshot — Multi-Project Studio Gantt Timeline
-docs/assets/05-ai-benchmarks.png       Retina screenshot — Live AI Evaluation & Benchmarks Dashboard
-docs/assets/06-mobile-responsive.png   Retina screenshot — 390px Mobile Responsive Verification
-LICENSE                                MIT License
+server.js                                     Zero-dependency HTTP API, CSP security headers & atomic persistence
+src/seed.js                                   Seeded creative studio dataset (6 projects, 6 specialists, 20 handovers)
+src/schedule.js                               Cross-project CPM DAG, integer Monte Carlo, Workload, Radar & Recovery Synthesizer
+src/agent.js                                  9-Tool ReAct Agentic Orchestrator, Hybrid Calibrated Classifier & Safety Guardrails
+src/benchmark.js                              Live 6-pillar AI evaluation, confidence calibration & 100-project scale suite
+public/index.html                             Atelier Daylight 6-view workspace shell & persistent Delivery Agent rail
+public/styles.css                             Warm editorial CSS design system (responsive down to 390px)
+public/app.js                                 Interactive SVG DAG, Gantt Timeline, Recovery UI, Radar & Live Benchmarks views
+test/studioflow.test.js                       8 automated unit, Agentic AI, benchmark, safety & HTTP persistence tests
+docs/assets/01-command-center.png             Retina screenshot — Delivery Command Center & ReAct Agent
+docs/assets/02-project-dag-recovery.png       Retina screenshot — Critical-Path DAG & Counterfactual Recovery Playbooks
+docs/assets/02b-cross-project-simulation.png  Retina screenshot — Cross-Project Date Simulation Modal
+docs/assets/03-followup-radar.png             Retina screenshot — Follow-up Radar & Commitment Matrix
+docs/assets/04-studio-timeline.png            Retina screenshot — Multi-Project Studio Gantt Timeline
+docs/assets/05-ai-benchmarks.png              Retina screenshot — Live AI Evaluation & Benchmarks Dashboard
+docs/assets/06-mobile-responsive.png          Retina screenshot — 390px Mobile Responsive Verification
+LICENSE                                       MIT License
 ```
 
 ### Verification Summary
@@ -321,14 +317,14 @@ LICENSE                                MIT License
 
 ---
 
-## 12. Ten-Week Pilot Roadmap & Production Boundaries
+## 12. Production Rollout Roadmap & Boundaries
 
-Consistent with the KABEL listing (**Submission Deadline: 13 December 2026**, **Estimated Project Start: 1 January 2027**, **Duration: 10 Weeks**):
+Current build scope is a single-workspace local server with JSON state persistence and seeded studio records. Planned production hardening phases:
 
-- **Weeks 1–2 (Discovery & Workflow Instrumentation)**: Baseline actual studio handover lag, client slip rates, and PM weekly follow-up hours across 3 live creative projects (branding, packaging, web).
-- **Weeks 3–5 (Multi-User Production Hardening)**: Add SSO/RBAC authentication, PostgreSQL/SQLite durable multi-user concurrency, Indonesian public-holiday calendar integration, and recipient-verified sign-off links.
-- **Weeks 6–8 (Studio Integrations & Shadow Pilot)**: Connect Slack/WhatsApp webhook notifications (respecting PM approval gates), Figma/Drive asset link checks, and calibrate Monte Carlo reliability priors on real studio history.
-- **Weeks 9–10 (Live Pilot Measurement & Handoff)**: Measure KPI deltas against baseline—targeting **≥ 50% earlier slip detection**, **≥ 40% reduction in PM manual chasing hours**, **≥ 90% verified delivery-evidence coverage**, and sustained **≥ 95% citation faithfulness & calibration**.
+- **Phase 1 (Workflow Instrumentation)**: Baseline actual studio handover lag, client slip rates, and PM weekly follow-up hours across active branding, packaging, and web engagements.
+- **Phase 2 (Multi-User Hardening)**: Add SSO/RBAC authentication, PostgreSQL/SQLite durable multi-user concurrency, regional public-holiday calendars, and recipient-verified sign-off links.
+- **Phase 3 (Studio Tool Integrations)**: Connect Slack/WhatsApp webhook notifications (respecting PM approval gates), Figma/Drive deliverable link validation, and calibrate Monte Carlo reliability priors on historical completion logs.
+- **Phase 4 (Outcome Measurement)**: Track operational KPI improvements—targeting **≥ 50% earlier slip detection**, **≥ 40% reduction in PM manual chasing effort**, **≥ 90% verified delivery-evidence coverage**, and sustained **≥ 95% citation faithfulness & calibration**.
 
 ---
 

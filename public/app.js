@@ -1416,13 +1416,13 @@ document.querySelector('.prompt-chips').addEventListener('click', (event) => {
 
 document.querySelector('#new-project-btn').addEventListener('click', openNewProjectDialog);
 
-document.querySelector('#reset-demo-btn').addEventListener('click', async () => {
+document.querySelector('#reset-workspace-btn').addEventListener('click', async () => {
   try {
-    await request('demo/reset', {});
+    await request('workspace/reset', {});
     agentHistory = [];
     renderAgentFeed();
     await refresh();
-    flash('Demo workspace reset to initial seeded studio portfolio.');
+    flash('Workspace reset to initial seeded studio portfolio.');
   } catch (err) {
     flash(err.message);
   }
