@@ -2,7 +2,7 @@
 
 **StudioFlow helps a creative-studio project manager see when a missed handover threatens a client date, decide what to do, and verify that the work was delivered.**
 
-The prototype and proposal use a scenario based on an independent Indonesian studio that delivers branding, packaging, websites and digital experiences. Its PM coordinates several clients and shared contributors. When a handover slips, the next person may learn about it only after losing time.
+StudioFlow uses fictional projects to show how a creative studio can coordinate work across clients and shared teams. When a handover slips, the next person may learn about it only after losing time.
 
 - [Read the complete proposal (PDF)](docs/studioflow-proposal.pdf)
 - [Run the prototype](#run-the-prototype)
@@ -14,9 +14,9 @@ The prototype and proposal use a scenario based on an independent Indonesian stu
 
 ## What the proposal covers
 
-The eight-page proposal evaluates the studio’s current workflow, compares spreadsheets and conventional task boards with a dependency-first approach, and defines a ten-week pilot. It includes the traceability matrix, a worked packaging case, the agent and scheduling design, verified prototype capabilities, staffing assumptions, pilot targets and risks. The studio scenario, sample records and pilot targets are illustrative. The proposal draws on no studio interviews or measured baseline.
+The eight-page proposal compares spreadsheets and conventional task boards with a dependency-first approach. It covers a worked packaging case, the agent and scheduling design, prototype validation, and a phased pilot plan. The projects and pilot targets are illustrative.
 
-The pilot starts with three live projects. It would measure early risk detection, delivery-evidence coverage, whether clients get work on time, the PM’s follow-up effort and the accuracy of risk flags. The proposed schedule spans **ten weeks from kickoff**. Staffing and performance targets are planning assumptions.
+The proposed pilot starts with three live projects. It measures early risk detection, delivery-evidence coverage, on-time client delivery, PM follow-up effort and the accuracy of risk flags.
 
 ## Run the prototype
 
@@ -71,7 +71,7 @@ Four fictional team members share this portfolio. The project overview shows the
 
 ## Walk through the packaging recovery
 
-Use fresh demo state and start on the portfolio. Dates in the fixture are relative to its first run, so the display labels may differ from the fixed December example in the PDF.
+Start on the portfolio with fresh sample data. The prototype sets the sample dates relative to the day the workspace starts.
 
 1. Select **Triage risks**. The agent prioritizes **SF-102** because **H-201**, the dieline, was due yesterday and is forecast for three days from today. Its successor artwork needs two calendar days and proof sign-off needs another two. The client promise is four days from today; the baseline forecast is seven days from today.
 2. Select **Trace packaging impact**. See that Aisha owes the approved dieline to Jordan, Jordan owes print-ready artwork to Aisha, and final proof goes to the client. Aisha and Maya also show overload in the team workload view.
@@ -129,18 +129,6 @@ To regenerate the PDF, use Python 3 with ReportLab and DejaVu Sans fonts install
 ## Pilot boundaries
 
 This is a single-PM, local demonstration with fictional records and seeded intake. There is no SSO, external alerting, upload storage, independent sign-off by multiple recipients, or live calendar sync. In a pilot, add authentication, permission rules, intake and editing, audited notification delivery, a working-day calendar, durable shared storage and explicit handling of client data. Validate agreement and workload accuracy with the people doing the work.
-
-## Four-minute demo outline
-
-This walkthrough shows how the PM spots a missed handover, compares a recovery date and verifies receipt.
-
-| Time | On screen and narration |
-| --- | --- |
-| 0:00–0:45 | Open the portfolio. Explain how missed handovers can stay invisible until the next person starts. |
-| 0:45–1:35 | Run the agent’s risk triage and trace the packaging case. Point out the current client date and projected slip. |
-| 1:35–2:20 | Simulate a same-day dieline transfer. Call out the zero buffer and explain that feasibility depends on people and the print slot. |
-| 2:20–3:20 | Draft and approve the follow-up, record agreement, verify receipt and open the audit trail. |
-| 3:20–4:00 | Summarize the ten-week pilot, its success measures and the production capabilities still to build. |
 
 ## License
 
